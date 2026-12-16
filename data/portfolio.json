@@ -1,16 +1,16 @@
 {
   "brand": "SREEHARI A L",
-  "eyebrow": "Sreehari A L · AI & Backend Engineer",
+  "eyebrow": "Sreehari A L · AI & Backend Systems Engineer",
   "headline": "I build LLM systems\nthat cite their\nsources.",
-  "intro": "AI engineer at Tecnots. I ship the service layer behind LLM features: retrieval, structured outputs, evals, guardrails and CI, so every answer is traceable and safe.",
+  "intro": "AI & Backend Systems Engineer building production Python, FastAPI, and PostgreSQL services, LLM gateways, and LangGraph agents on AWS. Cut LLM spend 34% and document-loading p95 latency 27% in production.",
   "links": [
     {
       "label": "GitHub",
-      "href": "https://github.com/SR33H4R1/"
+      "href": "https://github.com/SR33H4R1"
     },
     {
       "label": "LinkedIn",
-      "href": "https://linkedin.com/in/sreehari-a-l"
+      "href": "https://www.linkedin.com/in/sreehari-a-l/"
     }
   ],
   "facts": [
@@ -19,21 +19,21 @@
       "v": "Bengaluru, India"
     },
     {
-      "k": "Status",
-      "v": "Open to roles"
+      "k": "Notice",
+      "v": "Immediate joiner"
     },
     {
       "k": "Focus",
-      "v": "RAG, agents, evals"
+      "v": "RAG, agents, gateways"
     },
     {
       "k": "Stack",
-      "v": "Python, FastAPI"
+      "v": "Python, FastAPI, AWS"
     }
   ],
   "email": "sreehariarun191@gmail.com",
-  "resumeUrl": "Sreehari_AL_Resume.pdf",
-  "note": "Open to AI engineering roles · Replies within a day",
+  "resumeUrl": "/Sreehari_AL_Resume.pdf",
+  "note": "Open to AI & Backend Systems roles · Immediate joiner · Replies within a day",
   "footer": "© 2026 Sreehari A L",
   "workTitle": "Selected work",
   "moreTitle": "Other projects",
@@ -42,56 +42,27 @@
   "allLabel": "All on GitHub",
   "projects": [
     {
-      "id": "grounded-shot",
-      "featured": true,
-      "title": "Grounded",
-      "tag": "Role-aware RAG",
-      "sub": "Ask across your documents and get an answer with its source attached. Retrieval respects who is asking, so users only see what they are allowed to.",
-      "stack": "FastAPI · FAISS · OpenAI-compatible LLM · Docker · CI",
-      "img": "/ph/grounded-shot.png",
-      "metrics": [
-        {
-          "v": "RBAC",
-          "k": "access control on retrieval"
-        },
-        {
-          "v": "Cited",
-          "k": "source on every answer"
-        }
-      ],
-      "links": [
-        {
-          "label": "Live demo",
-          "href": "#"
-        },
-        {
-          "label": "GitHub",
-          "href": "https://github.com/SR33H4R1/Grounded"
-        }
-      ]
-    },
-    {
       "id": "querymind-shot",
       "featured": true,
       "title": "QueryMind",
-      "tag": "NL to SQL API",
-      "sub": "Ask your database in plain English. The model writes the SQL; a three-layer guard makes sure it can only ever read.",
-      "stack": "FastAPI · LLM · PostgreSQL · Docker",
+      "tag": "NL-to-SQL & MCP API",
+      "sub": "Provider-agnostic Python NL-to-SQL and MCP analytics server (FastAPI, PostgreSQL, Redis) with EXPLAIN ANALYZE gating, read-only DB roles, and a 3-layer sqlglot AST guard blocking writes, DDL, and injections.",
+      "stack": "FastAPI · PostgreSQL · Redis · MCP · sqlglot · Docker · AWS EC2 · CI/CD",
       "img": "/ph/querymind-shot.png",
       "metrics": [
         {
-          "v": "3-layer",
-          "k": "guardrail: writes, DDL, injection blocked"
+          "v": "94%",
+          "k": "accuracy across 120 queries (<180ms cached p95)"
         },
         {
-          "v": "Read-only",
-          "k": "queries by design"
+          "v": "60/60",
+          "k": "adversarial SQL attacks blocked in Pytest"
         }
       ],
       "links": [
         {
-          "label": "Live demo",
-          "href": "#"
+          "label": "Architecture",
+          "href": "https://github.com/SR33H4R1/querymind#readme"
         },
         {
           "label": "GitHub",
@@ -100,74 +71,134 @@
       ]
     },
     {
-      "id": "router-shot",
+      "id": "grounded-shot",
       "featured": true,
+      "title": "Grounded",
+      "tag": "Hybrid RAG & Local LLM",
+      "sub": "Multi-tenant hybrid RAG service fusing PostgreSQL pgvector and BM25 via RRF with cross-encoder reranking, RBAC filtering, SSE streaming, and dual-mode Ollama (Llama 3) failover with OpenTelemetry and Prometheus.",
+      "stack": "FastAPI · pgvector · BM25 · Ollama (Llama 3) · OpenTelemetry · Prometheus · Docker",
+      "img": "/ph/grounded-shot.png",
+      "metrics": [
+        {
+          "v": "89%",
+          "k": "Recall@5 across 1,500 docs (up from 68%)"
+        },
+        {
+          "v": "0 errors",
+          "k": "across 500 fault-injected failover runs"
+        }
+      ],
+      "links": [
+        {
+          "label": "Architecture",
+          "href": "https://github.com/SR33H4R1/Grounded#readme"
+        },
+        {
+          "label": "GitHub",
+          "href": "https://github.com/SR33H4R1/Grounded"
+        }
+      ]
+    },
+    {
+      "id": "tecnots-systems-shot",
+      "featured": true,
+      "title": "Enterprise AI Systems",
+      "tag": "Tecnots · Production",
+      "sub": "Production multi-tenant LLM API gateway (OpenAI/Anthropic failover, atomic cached-token billing), LangGraph + FAISS RAG agents over 3,000+ internal docs, and Partner API v1 with a PostgreSQL transactional outbox.",
+      "stack": "Python · FastAPI · LangGraph · PostgreSQL · Redis · Celery · AWS S3/RDS · Langfuse",
+      "img": "/ph/router-shot.png",
+      "metrics": [
+        {
+          "v": "-34%",
+          "k": "LLM spend across 120K+ monthly calls"
+        },
+        {
+          "v": "99.9%",
+          "k": "outbox webhook delivery (50K+ events/mo)"
+        }
+      ],
+      "links": [
+        {
+          "label": "Experience",
+          "href": "#about"
+        },
+        {
+          "label": "Resume",
+          "href": "/Sreehari_AL_Resume.pdf"
+        }
+      ]
+    },
+    {
+      "id": "bookstore-shot",
+      "featured": false,
+      "title": "Bookstore API",
+      "tag": "Async Backend",
+      "sub": "Async REST service with hand-rolled JWT access/refresh auth, role-based access control, 6 Alembic PostgreSQL migrations, rate-limiting middleware, and CI.",
+      "stack": "FastAPI · SQLAlchemy 2.0 · PostgreSQL · Alembic · Docker · Pytest",
+      "img": "/ph/more-shot-0.png",
+      "metrics": [
+        {
+          "v": "JWT+RBAC",
+          "k": "auth built from scratch"
+        },
+        {
+          "v": "6",
+          "k": "Alembic schema migrations"
+        }
+      ],
+      "links": [
+        {
+          "label": "Architecture",
+          "href": "https://github.com/SR33H4R1/bookstore-api#readme"
+        },
+        {
+          "label": "GitHub",
+          "href": "https://github.com/SR33H4R1/bookstore-api"
+        }
+      ]
+    },
+    {
+      "id": "router-shot",
+      "featured": false,
       "title": "Ticket Router",
       "tag": "On-prem LLM",
-      "sub": "Sorts and routes support tickets with Llama 3 running locally. No ticket data ever leaves the building.",
+      "sub": "Sorts and routes support tickets with Llama 3 running locally via Ollama and structured LangChain outputs so sensitive ticket data never leaves the network.",
       "stack": "FastAPI · LangChain · Ollama · Llama 3",
-      "img": "/ph/router-shot.png",
+      "img": "/ph/more-shot-1.png",
       "metrics": [
         {
           "v": "0",
           "k": "external API calls"
         },
         {
-          "v": "100%",
-          "k": "on-prem"
+          "v": "Local",
+          "k": "air-gapped Llama 3 routing"
         }
       ],
       "links": [
         {
-          "label": "Live demo",
-          "href": "#"
+          "label": "Architecture",
+          "href": "https://github.com/SR33H4R1/ai-support-ticket-router#readme"
         },
         {
           "label": "GitHub",
           "href": "https://github.com/SR33H4R1/ai-support-ticket-router"
         }
       ]
-    },
-    {
-      "id": "more-shot-0",
-      "featured": false,
-      "title": "Project name",
-      "tag": "Category",
-      "sub": "One or two lines on what it does and who it is for.",
-      "stack": "Stack · Stack · Stack · Stack",
-      "img": "/ph/more-shot-0.png",
-      "metrics": [
-        {
-          "v": "00",
-          "k": "key metric"
-        },
-        {
-          "v": "00%",
-          "k": "outcome"
-        }
-      ],
-      "links": [
-        {
-          "label": "Live demo",
-          "href": "#"
-        },
-        {
-          "label": "GitHub",
-          "href": "https://github.com/SR33H4R1/"
-        }
-      ]
     }
   ],
   "exp": [
     {
-      "date": "May 2026 - Present",
-      "role": "AI Engineer Intern",
-      "org": "Tecnots · Bengaluru",
-      "now": true,
+      "date": "May 2026 - Oct 2026",
+      "role": "AI & Backend Engineer (Intern)",
+      "org": "Tecnots (Enterprise AI & B2B SaaS) · Bengaluru",
+      "now": false,
       "pts": [
-        "Built RAG pipelines and multi-step LangGraph agents with citation-enforced answers over a ~3,000-document corpus.",
-        "Built an LLM-as-judge eval suite (~100 items) with LangSmith and Langfuse tracing for quality, latency and cost.",
-        "Shipped guardrails on every response: Pydantic-validated JSON, prompt-injection defense and PII redaction."
+        "Engineered a Python multi-tenant LLM API gateway (FastAPI, Asyncio, Redis, JWT) with OpenAI and Anthropic failover, rate limiting, and atomic cached-token billing, cutting spend 34% across 120K+ calls/mo.",
+        "Built multi-step LangGraph and LangChain agents with FAISS RAG and REST tool-calling over 3,000+ HR and payroll documents, hitting 92% grounded accuracy (200-query eval) at <400ms p95 retrieval.",
+        "Cut document-loading latency 27% (1.65s → 1.20s p95) on multi-MB PDFs by moving PDF sealing async to AWS S3, tuning RDS PostgreSQL pools (SQLAlchemy, Alembic indexes), and sizing Linux Uvicorn workers.",
+        "Architected Partner API v1 and a PostgreSQL transactional outbox with Celery workers, circuit breakers, bulkheads, and SSRF hardening, achieving 99.9% webhook delivery across 50K+ monthly events.",
+        "Shipped CI-gated Langfuse tracing, LLM-as-judge evals, and guardrails (Pydantic structured outputs, Presidio PII redaction, injection defense), lifting eval pass rate 74% → 92% at <35ms p95 overhead."
       ]
     },
     {
@@ -176,12 +207,12 @@
       "org": "Luminar Technolab · Kochi",
       "now": false,
       "pts": [
-        "Applied ML, deep learning, NLP, computer vision and GenAI, with hands-on CV and OCR projects."
+        "Applied ML, deep learning, NLP, computer vision, and GenAI/RAG/LangChain engineering."
       ]
     },
     {
-      "date": "2024",
-      "role": "B.Tech, Computer Science",
+      "date": "2020 - 2024",
+      "role": "B.Tech, Computer Science and Engineering",
       "org": "Rajadhani Institute of Engineering and Technology · Trivandrum",
       "now": false,
       "pts": []
@@ -201,20 +232,20 @@
   ],
   "skills": [
     {
-      "k": "LLM",
-      "items": "RAG, LangChain, LangGraph, FAISS, pgvector"
-    },
-    {
-      "k": "Reliability",
-      "items": "RAGAS, LangSmith, Langfuse, Guardrails"
-    },
-    {
       "k": "Backend",
-      "items": "Python, FastAPI, PostgreSQL, SQLAlchemy"
+      "items": "Python, SQL, FastAPI, Asyncio, PostgreSQL, SQLAlchemy, Alembic, Redis, Celery"
     },
     {
-      "k": "Ops",
-      "items": "Docker, GitHub Actions, AWS, pytest"
+      "k": "AI & Agents",
+      "items": "LangGraph, LangChain, AI Agents, Tool-Calling, MCP, OpenAI, Anthropic, Ollama"
+    },
+    {
+      "k": "RAG & Evals",
+      "items": "Hybrid Search, pgvector, FAISS, BM25, RRF, Reranking, Langfuse, LLM-as-Judge, Guardrails"
+    },
+    {
+      "k": "Infra & Sec",
+      "items": "AWS (EC2, S3, RDS), Docker, Nginx, GitHub Actions, OpenTelemetry, Prometheus, JWT, RBAC, sqlglot"
     }
   ]
 }
