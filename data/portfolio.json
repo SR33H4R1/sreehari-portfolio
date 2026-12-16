@@ -51,11 +51,11 @@
       "img": "/ph/querymind-shot.png",
       "metrics": [
         {
-          "v": "94%",
-          "k": "accuracy across 120 queries (<180ms cached p95)"
+          "v": "100%",
+          "k": "guard pass across 120 queries (<4ms cached p95)"
         },
         {
-          "v": "60/60",
+          "v": "82/82",
           "k": "adversarial SQL attacks blocked in Pytest"
         }
       ],
@@ -80,8 +80,8 @@
       "img": "/ph/grounded-shot.png",
       "metrics": [
         {
-          "v": "89%",
-          "k": "Recall@5 across 1,500 docs (up from 68%)"
+          "v": "81.5%",
+          "k": "Recall@5 & 0.75 MRR@5 on 1,500 docs (0 leaks)"
         },
         {
           "v": "0 errors",
